@@ -10,16 +10,15 @@ The aim of this project is to extract insights from the data and provide support
 ### Objectives
 In order to achieve the aim, the following objectives must be met:
 
-Miro for project planning (analysis process planning and process flow diagram)
-Canva for project planning (project timeline on Gantt Chart)
-Databricks (SQL) for data processing
-Google Looker Studio (Data Studio) for Dashboard creation
-Lovable AI for Dashboard creation
-Power BI for Dashboard creation
-Databricks for Dashboard creation
-Microsoft PowerPoint for presentation
-NotebookLM for presentation
-Summary of results
+- Miro for project planning (analysis process planning and process flow diagram)
+- Canva for project planning (project timeline on Gantt Chart)
+- Databricks (SQL) for data processing
+- Google Looker Studio (Data Studio) for Dashboard creation
+- Lovable AI for Dashboard creation
+- Power BI for Dashboard creation
+- Databricks for Dashboard creation
+- Microsoft PowerPoint for presentation
+- NotebookLM for presentation
 
 ### Summary of results and links to dashboards:
 - Total Cost of Sales (R194.03m) exceeds Total Sales (R186.91m), resulting in an overall negative gross profit margin.
