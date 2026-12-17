@@ -2,7 +2,7 @@
 Analysis of the sales data for a product sold in a large retail store
 
 ### Problem statement
-The CEO wants to groI am tasked to analyse the historical data and to perform detailed diagnostics on historical trading data to discover the root causes of major revenue fluctuations.
+The company (FNB) wants to understand the sales of one of it's products. I am tasked to analyse the historical data and to perform detailed diagnostics on historical trading data to discover the root causes of major revenue fluctuations.
 
 ### Aim
 The aim of this project is to extract insights from the data and provide support to the business in terms of understanding the sale of their product.
