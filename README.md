@@ -1,4 +1,4 @@
-# FNB-Sales-Casestudy
+# FNB-Sales-Data Analysis
 Analysis of the sales data for a product sold in a large retail store
 
 ### Problem statement
