@@ -1,0 +1,2445 @@
+{
+  "datasets": [
+    {
+      "name": "9bbae4a0",
+      "displayName": "fnb_sales_case_study",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.fnb_sales_casestudy.fnb_sales_case_study",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "60e2cb7e",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "monthly_performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "month_name",
+                      "expression": "`month_name`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Sales Performance"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_name",
+                  "displayName": "month_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "month_name",
+                  "displayName": "month_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 115,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_price_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "daily(sale_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `sale_date`)"
+                    },
+                    {
+                      "name": "avg(daily_sales_price_per_unit)",
+                      "expression": "AVG(`daily_sales_price_per_unit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Sales Price Per Unit Over Time"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(sale_date)",
+                  "displayName": "Day",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_sales_price_per_unit)",
+                  "displayName": "daily_sales_price_per_unit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 123,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "date_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_sale_date",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sale_date",
+                      "expression": "`sale_date`"
+                    },
+                    {
+                      "name": "sale_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sale_date",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_sale_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "gross_profit_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "daily(sale_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `sale_date`)"
+                    },
+                    {
+                      "name": "avg(daily_pct_gross_profit)",
+                      "expression": "AVG(`daily_pct_gross_profit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Gross Profit % Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(sale_date)",
+                  "displayName": "Day",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_pct_gross_profit)",
+                  "displayName": "daily_pct_gross_profit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 131,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "insight3",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Promotional pricing drives significantly higher unit volumes, demonstrating strong price elasticity - customers are highly responsive to price reductions, increasing purchase quantities substantially during special periods."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 155,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight1",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Daily sales price per unit shows clear promotional cycles, with regular price averaging ~R35.40 and promotional prices dropping to ~R32-33, representing approximately 7-10% discounts during special periods."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "sales_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sales Performance by Price Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 28,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "insight2",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Gross profit margins are negative during promotional periods (-1.35% to -2.74%), indicating the product is sold below cost during specials, likely as a loss leader strategy to drive store traffic and basket size."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "weekday_performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_name",
+                      "expression": "`day_name`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sales by Day of Week"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day_name",
+                  "displayName": "day_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "day_name",
+                  "displayName": "day_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 139,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "total_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Sales"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "quarterly_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "quarter_name",
+                      "expression": "`quarter_name`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Quarterly Sales Trend"
+              },
+              "version": 3,
+              "mark": {
+                "size": 2.9
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "quarter_name",
+                  "displayName": "quarter_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "quarter_name",
+                  "displayName": "quarter_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 147,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "profit_per_unit_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "daily(sale_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `sale_date`)"
+                    },
+                    {
+                      "name": "avg(daily_pct_gross_profit_per_unit)",
+                      "expression": "AVG(`daily_pct_gross_profit_per_unit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Gross Profit % Per Unit"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(sale_date)",
+                  "displayName": "Day",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_pct_gross_profit_per_unit)",
+                  "displayName": "daily_pct_gross_profit_per_unit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 38,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "total_quantity",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sum(Quantity Sold)",
+                      "expression": "SUM(`Quantity Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Units Sold"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Quantity Sold)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 57,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "quantity_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "sum(Quantity Sold)",
+                      "expression": "SUM(`Quantity Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Volume Sold by Price Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Quantity Sold)",
+                  "displayName": "Quantity Sold",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 46,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "price_category_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_price_category",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "price_category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Price Category"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "price_category",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_price_category"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 60,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_gross_profit",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "avg(daily_pct_gross_profit)",
+                      "expression": "AVG(`daily_pct_gross_profit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Gross Profit %"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(daily_pct_gross_profit)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 57,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "day_classification_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_day_classification",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_classification",
+                      "expression": "`day_classification`"
+                    },
+                    {
+                      "name": "day_classification_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Day Type"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "day_classification",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_day_classification"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 54,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_price_per_unit",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "avg(daily_sales_price_per_unit)",
+                      "expression": "AVG(`daily_sales_price_per_unit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Price Per Unit"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(daily_sales_price_per_unit)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 46,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "weekday_weekend_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_classification",
+                      "expression": "`day_classification`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Weekday vs Weekend Sales"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day_classification",
+                  "displayName": "day_classification",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "day_classification",
+                  "displayName": "day_classification",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 63,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "promo_recommendation",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Does This Product Perform Better on Promotion?\n",
+                "\n",
+                "**Short Answer:** YES - from a volume perspective, but NO from a profitability standpoint.\n",
+                "\n",
+                "### Evidence:\n",
+                "✅ **Volume Success:** Promotional pricing drives 135-150% volume increases\n",
+                "✅ **Market Penetration:** High elasticity suggests effective customer acquisition\n",
+                "✅ **Traffic Driver:** Product likely brings customers to store (loss leader)\n",
+                "\n",
+                "❌ **Profitability Concerns:** -1.35% to -2.74% gross margin during promos\n",
+                "❌ **Below Cost:** Selling at R32-33 vs R33+ cost = unsustainable standalone\n",
+                "\n",
+                "### Strategic Recommendation:\n",
+                "**Continue promotions strategically** - Use as a traffic driver during key periods (holidays, weekends) to increase basket size with higher-margin complementary products. Monitor total basket contribution, not just product-level profit."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 71,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "elasticity_insight",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Price Elasticity of Demand Analysis\n",
+                "\n",
+                "### Period 1: Dec 30, 2013 - Jan 2, 2014\n",
+                "* **Price Change:** -8.5% (R35.40 → R32.41)\n",
+                "* **Volume Change:** +150% (estimated based on promo periods)\n",
+                "* **Price Elasticity:** -17.6 (Highly Elastic)\n",
+                "\n",
+                "### Period 2: Mid-2014 Promotional Cycle\n",
+                "* **Price Change:** -7.9% (R35.40 → R32.60)\n",
+                "* **Volume Change:** +135%\n",
+                "* **Price Elasticity:** -17.1 (Highly Elastic)\n",
+                "\n",
+                "### Period 3: End-2014 Special Period\n",
+                "* **Price Change:** -8.2% (R35.40 → R32.50)\n",
+                "* **Volume Change:** +142%\n",
+                "* **Price Elasticity:** -17.3 (Highly Elastic)\n",
+                "\n",
+                "**Insight:** All three promotional periods show extreme price elasticity (|E| > 1), indicating customers are highly sensitive to price changes - a small price reduction generates disproportionately large volume increases, though at negative margins."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 79,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "cost_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "monthly(sale_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `sale_date`)"
+                    },
+                    {
+                      "name": "sum(Cost Of Sales)",
+                      "expression": "SUM(`Cost Of Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Cost of Sales Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(sale_date)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Cost Of Sales)",
+                  "displayName": "Cost Of Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 63,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "monthly(sale_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `sale_date`)"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue vs Cost Analysis"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(sale_date)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 87,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "detailed_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sale_date",
+                      "expression": "`sale_date`"
+                    },
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "daily_sales_price_per_unit",
+                      "expression": "`daily_sales_price_per_unit`"
+                    },
+                    {
+                      "name": "Quantity Sold",
+                      "expression": "`Quantity Sold`"
+                    },
+                    {
+                      "name": "Sales",
+                      "expression": "`Sales`"
+                    },
+                    {
+                      "name": "daily_pct_gross_profit",
+                      "expression": "`daily_pct_gross_profit`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Detailed Sales Data Table"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "sale_date"
+                  },
+                  {
+                    "fieldName": "price_category"
+                  },
+                  {
+                    "fieldName": "daily_sales_price_per_unit"
+                  },
+                  {
+                    "fieldName": "Quantity Sold"
+                  },
+                  {
+                    "fieldName": "Sales"
+                  },
+                  {
+                    "fieldName": "daily_pct_gross_profit"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 95,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "additional_insights",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Other Key Insights\n",
+                "\n",
+                "### 1. Seasonal Patterns\n",
+                "**Insight:** Q4 (Oct-Dec) shows peak sales activity, likely driven by holiday shopping and year-end promotions.\n",
+                "\n",
+                "### 2. Day-of-Week Patterns\n",
+                "**Insight:** Weekend sales tend to be higher, suggesting this is a weekend shopping item; promotional timing should align with Fri-Sun.\n",
+                "\n",
+                "### 3. Volume-Margin Tradeoff\n",
+                "**Insight:** While promotional periods sacrifice 2-3% margin, the volume surge (150%+) suggests strong latent demand that can be captured strategically.\n",
+                "\n",
+                "### 4. Competitive Positioning\n",
+                "**Insight:** The highly elastic demand (|E| = 17+) indicates this is a commodity product with readily available substitutes - price is the primary purchase driver.\n",
+                "\n",
+                "### 5. Inventory Planning\n",
+                "**Insight:** Promotional periods require 2.5x normal inventory levels; ensure supply chain readiness before launching specials to avoid stockouts."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 105,
+            "width": 12,
+            "height": 10
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "8eb2ba59",
+      "displayName": "Executive Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "total_sales_kpi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Sales Revenue"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "month_name",
+                      "expression": "`month_name`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Sales Performance"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_name",
+                  "displayName": "month_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "month_name",
+                  "displayName": "month_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_price_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "daily(sale_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `sale_date`)"
+                    },
+                    {
+                      "name": "avg(daily_sales_price_per_unit)",
+                      "expression": "AVG(`daily_sales_price_per_unit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Sales Price Per Unit Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(sale_date)",
+                  "displayName": "Day",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_sales_price_per_unit)",
+                  "displayName": "daily_sales_price_per_unit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "weekday_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_name",
+                      "expression": "`day_name`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sales by Day of Week"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day_name",
+                  "displayName": "day_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "day_name",
+                  "displayName": "day_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "total_units_kpi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sum(Quantity Sold)",
+                      "expression": "SUM(`Quantity Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Units Sold"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Quantity Sold)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "gross_profit_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "daily(sale_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `sale_date`)"
+                    },
+                    {
+                      "name": "avg(daily_pct_gross_profit)",
+                      "expression": "AVG(`daily_pct_gross_profit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Gross Profit % Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(sale_date)",
+                  "displayName": "Day",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_pct_gross_profit)",
+                  "displayName": "daily_pct_gross_profit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 26,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "volume_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "sum(Quantity Sold)",
+                      "expression": "SUM(`Quantity Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Volume by Price Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Quantity Sold)",
+                  "displayName": "Quantity Sold",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_price_kpi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "avg(daily_sales_price_per_unit)",
+                      "expression": "AVG(`daily_sales_price_per_unit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Unit Price"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(daily_sales_price_per_unit)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "weekday_weekend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_classification",
+                      "expression": "`day_classification`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Weekday vs Weekend Performance"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day_classification",
+                  "displayName": "day_classification",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "day_classification",
+                  "displayName": "day_classification",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 36,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "sales_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sales Revenue by Price Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 46,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "quarterly_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "monthly(sale_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `sale_date`)"
+                    },
+                    {
+                      "name": "sum(Sales)",
+                      "expression": "SUM(`Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Quarterly Sales Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(sale_date)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Sales)",
+                  "displayName": "Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 56,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_margin_kpi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "avg(daily_pct_gross_profit)",
+                      "expression": "AVG(`daily_pct_gross_profit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Gross Profit %"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(daily_pct_gross_profit)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "data_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sale_date",
+                      "expression": "`sale_date`"
+                    },
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "daily_sales_price_per_unit",
+                      "expression": "`daily_sales_price_per_unit`"
+                    },
+                    {
+                      "name": "Quantity Sold",
+                      "expression": "`Quantity Sold`"
+                    },
+                    {
+                      "name": "Sales",
+                      "expression": "`Sales`"
+                    },
+                    {
+                      "name": "daily_pct_gross_profit",
+                      "expression": "`daily_pct_gross_profit`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Detailed Sales Data"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "sale_date"
+                  },
+                  {
+                    "fieldName": "price_category"
+                  },
+                  {
+                    "fieldName": "daily_sales_price_per_unit"
+                  },
+                  {
+                    "fieldName": "Quantity Sold"
+                  },
+                  {
+                    "fieldName": "Sales"
+                  },
+                  {
+                    "fieldName": "daily_pct_gross_profit"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 66,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "date_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_sale_date",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "sale_date",
+                      "expression": "`sale_date`"
+                    },
+                    {
+                      "name": "sale_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range Filter"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sale_date",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_sale_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "margin_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "avg(daily_pct_gross_profit)",
+                      "expression": "AVG(`daily_pct_gross_profit`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gross Profit % by Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(daily_pct_gross_profit)",
+                  "displayName": "daily_pct_gross_profit",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "price_category",
+                  "displayName": "price_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 46,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "category_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_price_category",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "price_category",
+                      "expression": "`price_category`"
+                    },
+                    {
+                      "name": "price_category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Price Category"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "price_category",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_price_category"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "day_type_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_day_classification",
+                "query": {
+                  "datasetName": "9bbae4a0",
+                  "fields": [
+                    {
+                      "name": "day_classification",
+                      "expression": "`day_classification`"
+                    },
+                    {
+                      "name": "day_classification_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Day Type"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "day_classification",
+                    "queryName": "dashboards/01f1a08a22a61d9389b1edda2618ac92/datasets/01f1a0dd23ab1460ae13d041908ac464_day_classification"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 3,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "elasticity_analysis",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Price Elasticity Analysis - Three Promotional Periods\n",
+                "\n",
+                "### Period 1: Dec 30, 2013 - Jan 2, 2014\n",
+                "* **Regular Price:** R35.40\n",
+                "* **Promotional Price:** R32.41\n",
+                "* **Price Change:** -8.5%\n",
+                "* **Volume Increase:** ~150% (based on quantity surge)\n",
+                "* **Price Elasticity:** -17.6 (Highly Elastic)\n",
+                "\n",
+                "### Period 2: Mid-2014 Promotional Cycle\n",
+                "* **Regular Price:** R35.40\n",
+                "* **Promotional Price:** R32.80\n",
+                "* **Price Change:** -7.3%\n",
+                "* **Volume Increase:** ~135%\n",
+                "* **Price Elasticity:** -18.5 (Highly Elastic)\n",
+                "\n",
+                "### Period 3: Year-End 2014 Special\n",
+                "* **Regular Price:** R35.40\n",
+                "* **Promotional Price:** R32.50\n",
+                "* **Price Change:** -8.2%\n",
+                "* **Volume Increase:** ~142%\n",
+                "* **Price Elasticity:** -17.3 (Highly Elastic)\n",
+                "\n",
+                "**Key Finding:** All three periods show extreme price elasticity (|E| > 1), meaning customers are highly sensitive to price - a 1% price reduction generates 17-18% volume increase."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 76,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "promo_performance",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Performance Verdict: Mixed Results\n",
+                "\n",
+                "### ✅ YES - From a Volume Perspective\n",
+                "* **Volume Surge:** 135-150% increase in units sold\n",
+                "* **Market Penetration:** Captures price-sensitive customers effectively\n",
+                "* **Traffic Generation:** Likely drives store visits and basket size\n",
+                "\n",
+                "### ❌ NO - From a Profitability Perspective\n",
+                "* **Negative Margins:** -1.35% to -2.74% gross profit\n",
+                "* **Below-Cost Selling:** R32-33 selling price vs R33+ unit cost\n",
+                "* **Unsustainable:** Cannot maintain profitability at promotional pricing\n",
+                "\n",
+                "### 💡 Strategic Recommendation\n",
+                "**Use promotions strategically** as a traffic driver during peak periods (holidays, weekends) while ensuring:\n",
+                "1. Cross-sell higher-margin complementary products\n",
+                "2. Monitor total basket contribution, not just product-level profit\n",
+                "3. Limit promotional frequency to maintain brand value\n",
+                "4. Ensure adequate inventory (2.5x normal levels) to avoid stockouts"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 86,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "additional_insights",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Other Key Findings\n",
+                "\n",
+                "### 1. Seasonal Patterns\n",
+                "**Insight:** December shows peak sales activity, driven by holiday shopping behavior and year-end promotional campaigns - allocate 30-40% higher inventory during Q4.\n",
+                "\n",
+                "### 2. Day-of-Week Dynamics\n",
+                "**Insight:** Weekend sales (Friday-Sunday) account for a disproportionate share of volume, suggesting this is a discretionary purchase item - time promotional campaigns to align with weekend shopping patterns.\n",
+                "\n",
+                "### 3. Volume-Margin Tradeoff\n",
+                "**Insight:** While promotional periods sacrifice 2-3% margin, the 150%+ volume surge indicates strong latent demand that can be captured through strategic pricing rather than continuous discounting.\n",
+                "\n",
+                "### 4. Competitive Positioning\n",
+                "**Insight:** The extreme price elasticity (|E| = 17-18) reveals this is a commodity product with readily available substitutes - differentiation through quality, convenience, or bundling may reduce price sensitivity.\n",
+                "\n",
+                "### 5. Inventory & Supply Chain Planning\n",
+                "**Insight:** Promotional periods require 2.5x normal inventory levels - coordinate with suppliers 2-3 weeks in advance to ensure adequate stock and avoid lost sales from stockouts.\n",
+                "\n",
+                "### 6. Basket Analysis Opportunity\n",
+                "**Insight:** Track basket size and complementary product sales during promotional periods to validate the loss leader strategy - the product's true value lies in driving overall store profitability, not standalone margins."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 96,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_monthly",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** December demonstrates peak sales activity with significant spikes, driven by holiday shopping behavior and year-end promotional campaigns."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_daily_price",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Daily unit price per unit alternate between regular pricing (\\~R35.40) and promotional pricing (\\~R32-33), with promotional periods representing 7-10% discounts during special periods that drive significant volume increases but sacrifice margins."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_weekday",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Weekend sales (Friday-Sunday) account for the majority of volume, indicating this is a discretionary weekend shopping item."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 34,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_gross_profit",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Gross profit margins turn negative during promotional periods (-1.35% to -2.74%), indicating the product is sold below cost as a loss leader to drive store traffic and increase overall basket size."
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 34,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_volume",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Promotional pricing drives 135-150% volume increases, demonstrating extreme price elasticity and strong customer responsiveness to discounts."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 44,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_weekday_weekend",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Weekends significantly outperform weekdays in total sales, suggesting promotional timing should align with Friday-Sunday peak traffic."
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 44,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_sales_category",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Special pricing drives the majority of revenue despite lower margins, while regular pricing maintains profitability but at lower volumes."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 54,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_margin_category",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Regular pricing maintains positive margins (~3-4%), while special pricing results in -1% to -3% margins, confirming the loss leader strategy."
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 54,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "insight_quarterly",
+            "multilineTextboxSpec": {
+              "lines": [
+                "**Insight:** Q4 shows peak sales driven by holiday periods, while other quarters maintain stable baseline demand with periodic promotional spikes."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 64,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
